@@ -2,48 +2,71 @@
 <html lang="sv">
 <head>
   <meta charset="utf-8">
-  <title>Hunddagis – Simulering</title>
+  <title>Ditt lokala hunddagis – Simulering</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 500px;
-      margin: 40px auto;
-      padding: 20px;
-      line-height: 1.6;
-    }
-    .card {
-      border: 1px solid #ccc;
-      padding: 20px;
-      border-radius: 8px;
-    }
-    h2 {
-      margin-top: 0;
-    }
-    .info {
-      margin-top: 15px;
-      font-size: 0.9rem;
-      color: #666;
-    }
+    body { font-family: Arial, sans-serif; max-width: 560px; margin: 40px auto; padding: 20px; line-height: 1.6; }
+    .card { border: 1px solid #ccc; padding: 20px; border-radius: 10px; }
+    h1 { margin: 0 0 8px 0; }
+    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eee; margin-left: 8px; }
+    label { display: block; margin-top: 14px; font-weight: 600; }
+    input, select, button, textarea { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #bbb; border-radius: 8px; font: inherit; }
+    button { cursor: pointer; }
+    .hint { color: #666; font-size: 0.9rem; margin-top: 14px; }
+    .footer { margin-top: 18px; font-size: 0.85rem; color: #666; }
+    .sim { color: #b00; font-weight: 700; }
   </style>
 </head>
 <body>
-
   <div class="card">
-    <h2>Foderinformation – Disel</h2>
-    <p>
-      Detta är en **simulerad träningssida** för en utbildningsuppgift.  
-      Ingen information lagras, skickas eller verifieras.
+    <h1>Foderinformation – Disel <span class="badge">Simulering</span></h1>
+    <p class="hint">
+      Detta är en <strong>simulerad träningssida</strong> för utbildningssyfte. 
+      <span class="sim">Inga uppgifter sparas, skickas eller lagras.</span>
     </p>
 
-    <p>
-      I ett verkligt phishing-scenario hade en angripare kunnat använda en sådan här sida för att få någon att lämna ut uppgifter.
-      Här används den endast för övning.
-    </p>
+    <form id="foderForm">
+      <label for="foder">Välj foder</label>
+      <select id="foder" required>
+        <option value="" selected disabled>Välj typ…</option>
+        <option>Torrfoder – kyckling</option>
+        <option>Torrfoder – lax</option>
+        <option>Våtfoder – nötkött</option>
+        <option>Hypoallergen – veterinär</option>
+      </select>
 
-    <p class="info">
-      (Simulering – ingen verklig åtgärd krävs)
-    </p>
+      <label for="telefon">Telefonnummer (ägare)</label>
+      <input id="telefon" type="tel" placeholder="07X-XXX XX XX" required>
+
+      <label for="adress">Adress</label>
+      <textarea id="adress" rows="3" placeholder="Gata 1, Postnummer Ort" required></textarea>
+
+      <button type="submit">Bekräfta (simulering)</button>
+    </form>
+
+    <div id="resultat" class="hint" style="display:none;"></div>
+
+    <div class="footer">
+      (Simulering – ingen verklig åtgärd krävs. Denna sida är en ofarlig demo för att illustrera hur ett formulär kan se ut.)
+    </div>
   </div>
 
+  <script>
+    document.getElementById('foderForm').addEventListener('submit', function (e) {
+      e.preventDefault(); // stoppar all nätverkstrafik
+      const foder = document.getElementById('foder').value || "(ej valt)";
+      const tel = document.getElementById('telefon').value || "(tomt)";
+      const adr = document.getElementById('adress').value || "(tomt)";
+      const box = document.getElementById('resultat');
+      box.style.display = 'block';
+      box.innerText =
+        "SIMULERING – INGENTING SPARAS ELLER SKICKAS.\n\n" +
+        "Du fyllde i (visas endast lokalt i din webbläsare):\n" +
+        "Foder: " + foder + "\n" +
+        "Telefon: " + (tel ? "(ifyllt)" : "(tomt)") + "\n" +
+        "Adress: " + (adr ? "(ifyllt)" : "(tomt)") + "\n\n" +
+        "I ett riktigt angrepp skulle sådana uppgifter kunna missbrukas. " +
+        "Syftet här är enbart att öva igenkänning.";
+    });
+  </script>
 </body>
 </html>
